@@ -1,0 +1,18 @@
+<main class="layout">
+  <header class="app-header">
+    <div>
+      <h1>Sistema de Ventas</h1>
+      <p>Modelo - Vista - Controlador (MVC)</p>
+    </div>
+
+    <nav aria-label="Navegacion principal" class="main-nav">
+      <a routerLink="/productos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Productos</a>
+      <a routerLink="/ventas" routerLinkActive="active">Ventas</a>
+      <a routerLink="/pos" routerLinkActive="active">POS</a>
+    </nav>
+  </header>
+
+  <section class="view-frame">
+    <router-outlet></router-outlet>
+  </section>
+</main>

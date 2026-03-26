@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap');
+
+:root {
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: 'Barlow', 'Segoe UI', Tahoma, sans-serif;
+	color: #14282f;
+	background:
+		radial-gradient(circle at 20% 0%, #ffe5c6 0%, #ffe5c600 45%),
+		radial-gradient(circle at 100% 100%, #caeaf5 0%, #caeaf500 40%),
+		linear-gradient(135deg, #fffef7 0%, #f2f9ff 100%);
+}
+
+h1,
+h2,
+h3 {
+	font-family: 'Fraunces', Georgia, serif;
+}

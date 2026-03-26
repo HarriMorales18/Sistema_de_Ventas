@@ -1,0 +1,43 @@
+<section class="panel">
+  <header class="panel-header">
+    <h2>Historial de Ventas</h2>
+    <p>Consulta todas las compras registradas.</p>
+  </header>
+
+  @if (error()) {
+    <p class="feedback error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="feedback">Cargando historial...</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (venta of historial(); track venta.id) {
+            <tr>
+              <td>{{ venta.id }}</td>
+              <td>{{ venta.nombreProducto }}</td>
+              <td>{{ venta.cantidadComprada }}</td>
+              <td>{{ venta.total | currency:'USD':'symbol':'1.2-2' }}</td>
+              <td>{{ venta.fecha | date:'short' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">Aun no hay ventas registradas.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

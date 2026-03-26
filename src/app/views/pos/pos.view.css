@@ -1,0 +1,80 @@
+:host {
+  display: block;
+}
+
+.panel {
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fff8ef;
+  border: 1px solid #ebd2b8;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.panel-header p {
+  margin: 0.3rem 0 1rem;
+  color: #554539;
+}
+
+.pos-form {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 540px;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  color: #3f332b;
+  font-weight: 700;
+}
+
+select,
+input {
+  border: 1px solid #dcb08f;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+}
+
+.total-card {
+  border-radius: 12px;
+  background: #ffe7cf;
+  padding: 0.8rem;
+  border: 1px dashed #ce8a54;
+}
+
+.total-card p {
+  margin: 0;
+  color: #5f3f27;
+}
+
+.total-card strong {
+  font-size: 1.5rem;
+  color: #863f12;
+}
+
+button {
+  width: fit-content;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  background: #1a674a;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.feedback {
+  margin: 0.65rem 0;
+}
+
+.feedback.error {
+  color: #93292a;
+}
+
+.feedback.success {
+  color: #195f3e;
+}

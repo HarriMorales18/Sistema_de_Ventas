@@ -1,0 +1,44 @@
+<section class="panel">
+  <header class="panel-header">
+    <h2>POS (Punto de Venta)</h2>
+    <p>Selecciona producto y cantidad para calcular total y registrar compra.</p>
+  </header>
+
+  <form [formGroup]="posForm" (ngSubmit)="registrarVenta()" class="pos-form">
+    <label>
+      Producto
+      <select formControlName="productoId">
+        <option [ngValue]="0">Selecciona un producto</option>
+        @for (producto of productos(); track producto.id) {
+          <option [ngValue]="producto.id" [disabled]="producto.stock === 0">
+            {{ producto.nombre }} | Stock: {{ producto.stock }} | {{ producto.precio | currency:'USD':'symbol':'1.0-0' }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Cantidad
+      <input type="number" min="1" step="1" formControlName="cantidad" />
+    </label>
+
+    <article class="total-card" aria-live="polite">
+      <p>Total calculado</p>
+      <strong>{{ total() | currency:'USD':'symbol':'1.0-0' }}</strong>
+    </article>
+
+    <button type="submit" [disabled]="submitting()">Registrar compra</button>
+  </form>
+
+  @if (loading()) {
+    <p class="feedback">Cargando productos...</p>
+  }
+
+  @if (error()) {
+    <p class="feedback error">{{ error() }}</p>
+  }
+
+  @if (success()) {
+    <p class="feedback success">{{ success() }}</p>
+  }
+</section>

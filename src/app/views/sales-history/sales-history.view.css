@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.panel {
+  padding: 1rem;
+  border-radius: 16px;
+  background: #f7fbff;
+  border: 1px solid #d4e7f2;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.panel-header p {
+  margin: 0.4rem 0 1rem;
+  color: #335163;
+}
+
+.feedback {
+  margin: 0.8rem 0;
+}
+
+.feedback.error {
+  color: #8f2c2f;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.65rem;
+  border-bottom: 1px solid #d4e7f2;
+}

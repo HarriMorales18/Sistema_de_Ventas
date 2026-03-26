@@ -1,0 +1,75 @@
+<section class="panel">
+  <header class="panel-header">
+    <h2>CRUD de Productos</h2>
+    <p>Administra nombre, precio y cantidad disponible en inventario.</p>
+  </header>
+
+  <form [formGroup]="productForm" (ngSubmit)="submitProducto()" class="product-form">
+    <label>
+      Nombre
+      <input type="text" formControlName="nombre" placeholder="Ej. Laptop" />
+    </label>
+
+    <label>
+      Descripcion
+      <input type="text" formControlName="descripcion" placeholder="Detalles del producto" />
+    </label>
+
+    <label>
+      Precio
+      <input type="number" min="1" step="1" formControlName="precio" />
+    </label>
+
+    <label>
+      Cantidad (Stock)
+      <input type="number" min="1" step="1" formControlName="stock" />
+    </label>
+
+    <div class="actions">
+      <button type="submit" [disabled]="saving()">
+        {{ editingId() === null ? 'Crear producto' : 'Actualizar producto' }}
+      </button>
+      <button type="button" class="ghost" (click)="cancelEdit()" [disabled]="saving()">Cancelar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <p class="feedback error">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="feedback">Cargando productos...</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (producto of productos(); track producto.id) {
+            <tr>
+              <td>{{ producto.id }}</td>
+              <td>{{ producto.nombre }}</td>
+              <td>{{ producto.precio | currency:'USD':'symbol':'1.0-0' }}</td>
+              <td>{{ producto.stock }}</td>
+              <td class="table-actions">
+                <button type="button" class="small" (click)="editProducto(producto)">Editar</button>
+                <button type="button" class="small danger" (click)="deleteProducto(producto.id)">Eliminar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">No hay productos cargados.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

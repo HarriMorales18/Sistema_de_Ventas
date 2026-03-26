@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.panel {
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fffdf9;
+  border: 1px solid #eedfd2;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.panel-header p {
+  margin: 0.4rem 0 1.2rem;
+  color: #594b40;
+}
+
+.product-form {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  color: #3f332b;
+  font-weight: 600;
+}
+
+input {
+  border: 1px solid #d8c1ab;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  background: #fff;
+}
+
+.actions {
+  display: flex;
+  align-items: end;
+  gap: 0.6rem;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  background: #165a72;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+button.ghost {
+  background: #d9e9ef;
+  color: #123d4d;
+}
+
+button.small {
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+button.danger {
+  background: #9f2d30;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin: 1rem 0;
+}
+
+.feedback.error {
+  color: #9f2d30;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.65rem;
+  border-bottom: 1px solid #eddccc;
+}
+
+.table-actions {
+  display: flex;
+  gap: 0.4rem;
+}
